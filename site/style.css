@@ -87,3 +87,39 @@ article.post .footnotes { font-size: 14px; color: var(--muted); border-top: 1px 
 .phone iframe { width: 100%; height: 100%; border: 0; display: block; }
 .phone button { font: inherit; padding: 10px 18px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
 .phone small { color: var(--muted); font: 13px var(--mono); }
+
+.previews { position:relative; margin:12px 0 4px; }
+.gallery-track { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.preview { padding:0; border:0; background:none; cursor:pointer; height:104px; flex:none; }
+.preview img { display:block; height:100%; width:auto; max-width:none; border-radius:5px; }
+.expanded { z-index:10; }
+.expanded .gallery-frame { position:absolute; overflow:clip; touch-action:pan-y; pointer-events:none; border-radius:6px; }
+.expanded .gallery-track { position:relative; flex-wrap:nowrap; gap:12px; width:max-content; pointer-events:auto; background:color-mix(in srgb, var(--bg) 92%, transparent); border-radius:6px; }
+.expanded .preview img { width:100%; transform:scale(.88); box-shadow:0 4px 18px #0005; }
+.expanded .focused img { transform:scale(1); }
+.ready .gallery-track { transition:transform 100ms ease-out; }
+.ready .preview img { transition:transform 180ms ease-out; }
+.previews.pinned { z-index:11; }
+.expanded .gallery-track { cursor:pointer; }
+.pin-hint {
+  position:fixed; z-index:2; pointer-events:none; user-select:none;
+  display:flex; gap:6px; align-items:center; white-space:nowrap;
+  padding:5px 10px; border-radius:16px; color:white; background:#151519eb;
+  font:500 12px/16px -apple-system,system-ui,sans-serif;
+  box-shadow:0 1px 5px #0003,inset 0 0 0 1px #ffffff30;
+  opacity:0; transition:opacity 120ms ease;
+}
+.pin-hint.visible { opacity:1; transition-delay:160ms; }
+.pin-hint svg { fill:none; transform:rotate(32deg); transition:transform 160ms ease; }
+.pin-hint::after { content:"Click to pin"; }
+.pinned .pin-hint svg { transform:rotate(0); fill:currentColor; }
+.pinned .pin-hint::after { content:"Click to close"; }
+
+.gallery-counter { display:none; }
+.expanded .gallery-counter {
+  display:block; position:absolute; transform:translateX(-50%); pointer-events:none;
+  font:12px/20px var(--mono); padding:0 8px; border-radius:10px;
+  background:#17171bea; color:#fff; white-space:nowrap;
+}
+.dragging .gallery-track { transition:none; }
+@media (hover:none) { .ready .gallery-track { transition-duration:240ms; } .ready.dragging .gallery-track { transition:none; } }

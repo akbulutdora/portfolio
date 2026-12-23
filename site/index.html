@@ -15,17 +15,18 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=6d9c497c">
+<link rel="stylesheet" href="/style.css?v=gallery6">
 </head>
 <body>
 <main>
   <header>
     <h1>Dora Akbulut</h1>
-    <p class="lede">Engineer in London with 4 years of consumer and business products, and the designer on most of them. I care about things: when I like something, I can tell why at once. When I do not, I sit with it and find out why. When I have an idea, I bring it to life fast. I use AI agents every day in my workflow and in production, and I know when not to trust them.</p>
+    <p class="lede">Programmer based in London. I love building the software I'll love. I care about things: when I like something, I can tell why; and when I don't like something, I spend my time figuring out why. I often have new ideas and bring them to life as soon as possible.</p>
     <nav>
       <a href="mailto:akbulutdora@gmail.com">akbulutdora@gmail.com</a>
       <a href="https://github.com/akbulutdora">GitHub</a>
       <a href="#projects">Projects</a>
+      <a href="#shortcuts">Shortcuts</a>
       <a href="#work">Work</a>
       <a href="#writing">Writing</a>
     </nav>
@@ -48,31 +49,60 @@
     </div>
   </article>
 
-  <article class="project">
-    <img class="thumb" alt="Dikte on an iPhone" src="img/dikte.png" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'thumb'}))">
+  <article class="project wide" id="home-guy">
     <div>
-      <h3>Dikte</h3>
-      <div class="meta">Swift, SwiftUI · Mac and iOS · AI</div>
-      <p>A dictation app for Mac and iOS. It syncs the clipboard between the two over iCloud. On iOS it adds a custom keyboard with special actions for typing on a phone.</p>
+      <h3>Home Guy</h3>
+      <div class="meta">React Native, Expo, Laravel · iOS</div>
+      <p>I built Home Guy for the flat I share with my housemates. We use it to split expenses, see whose turn it is to clean and keep track of who’s coming to stay. If something breaks, we put it on a shared board and move it to Done when it’s fixed.</p>
+      <p>It’s also the remote for our living room TV.</p>
+      <div class="previews">
+        <button type="button" class="preview" aria-expanded="false" aria-label="Home Guy shared board"><img loading="lazy" src="img/home-guy-board.gif" alt="Moving a task from Open to In progress on the household board"></button>
+        <button type="button" class="preview" aria-expanded="false" aria-label="Home Guy TV remote"><img loading="lazy" src="img/home-guy-tv.webp" alt="Living room TV remote with volume, playback and app controls"></button>
+      </div>
     </div>
   </article>
 
-  <article class="project">
-    <img class="thumb" alt="Quickers on an iPhone" src="img/quickers.png" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'thumb'}))">
+  <article class="project wide">
+    <div>
+      <h3>Dikte</h3>
+      <div class="meta">Swift, SwiftUI · Mac and iOS · AI</div>
+      <p>I built Dikte because I wanted to dictate on my iPhone without leaving the app I was typing in. I made an iOS control and assigned it to the Action button. Now I switch to the Dikte keyboard, press the button to speak, and press it again to put the text where I’m typing.</p>
+      <p>The keyboard also lets me paste from my clipboard history, move the cursor one word at a time and delete whole words.</p>
+      <p>On both iPhone and Mac, Dikte can transcribe speech through the ElevenLabs API or locally using Apple’s on-device speech recognition. My dictations and clipboard history sync with my Mac over iCloud.</p>
+      <div class="previews">
+        <button type="button" class="preview" aria-expanded="false" aria-label="Dikte keyboard on iPhone"><img loading="lazy" src="img/dikte-keyboard.png" alt="Dikte keyboard with word navigation, delete, undo and clipboard controls above the keys"></button>
+        <button type="button" class="preview" aria-expanded="false" aria-label="Dikte history on Mac"><img loading="lazy" src="img/dikte-history.png" alt="Searchable dictation history on Mac"></button>
+        <button type="button" class="preview" aria-expanded="false" aria-label="Dikte modes on Mac"><img loading="lazy" src="img/dikte-modes.png" alt="Default and coding modes with app-specific punctuation settings"></button>
+        <button type="button" class="preview" aria-expanded="false" aria-label="Dikte measurements on Mac"><img loading="lazy" src="img/dikte-measurements.png" alt="Keyboard word search and startup timing charts"></button>
+      </div>
+    </div>
+  </article>
+
+  <article class="project wide">
     <div>
       <h3>Quickers</h3>
       <div class="meta">mobile · WhatsApp bot · AI</div>
       <p>A sticker app with no advertisements. Send a photo or a video to the WhatsApp bot and it returns a sticker. It also has a share sheet and quick media editing.</p>
+      <div class="previews"><button type="button" class="preview" aria-expanded="false" aria-label="Quickers sample sticker packs"><img loading="lazy" src="img/quickers.webp" alt="Quickers sample sticker packs"></button><button type="button" class="preview" aria-expanded="false" aria-label="Quickers pack details"><img loading="lazy" src="img/quickers-pack.webp" alt="Lunch break pack with six food stickers"></button><button type="button" class="preview" aria-expanded="false" aria-label="Quickers sticker editor"><img loading="lazy" src="img/quickers-crop.webp" alt="Ramen sticker with crop, resize and background removal controls"></button></div>
       <div class="links"><a href="https://testflight.apple.com/join/cWD3YKS3">Install with TestFlight</a></div>
     </div>
   </article>
 
-  <article class="project">
-    <img class="thumb" alt="Next One on an iPhone" src="img/next-one.png" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'thumb'}))">
+  <article class="project wide">
+    <div>
+      <h3>KAAS</h3>
+      <div class="meta">Mac and iPhone</div>
+      <p>A karaoke party in your living room. Download a song from YouTube, remove the vocals, add the lyrics and sync them to the music. Sing solo or with friends. Your Mac hosts the party and each singer uses their iPhone as a microphone.</p>
+      <div class="previews"><button type="button" class="preview" aria-expanded="false" aria-label="KAAS connected iPhone with queue"><img loading="lazy" src="img/phone.webp" alt="KAAS connected iPhone with queue"></button><button type="button" class="preview" aria-expanded="false" aria-label="KAAS Party with Alex and queued song"><img loading="lazy" src="img/party.webp" alt="KAAS Party with Alex and queued song"></button><button type="button" class="preview" aria-expanded="false" aria-label="KAAS song library"><img loading="lazy" src="img/songs.webp" alt="KAAS song library"></button><button type="button" class="preview" aria-expanded="false" aria-label="KAAS Guests with connected phone"><img loading="lazy" src="img/phones.webp" alt="KAAS Guests with connected phone"></button></div>
+    </div>
+  </article>
+
+  <article class="project wide">
     <div>
       <h3>Next One</h3>
       <div class="meta">Swift, SwiftUI · iOS</div>
-      <p>A todo app that shows one task at a time. It gives you the current task and the one after it, never a list. It syncs over iCloud.</p>
+      <p>A to-do app that shows your current task and what’s next, never a list. You can see your current task in widgets on iPhone and Mac, or in StandBy on iPhone. Tasks sync over iCloud.</p>
+      <div class="previews"><button type="button" class="preview" aria-expanded="false" aria-label="Next One swipe demo"><img loading="lazy" src="img/next-one.gif" alt="Next One swipe demo"></button><button type="button" class="preview" aria-expanded="false" aria-label="Next One on Mac"><img loading="lazy" src="img/mac.webp" alt="Next One on Mac"></button><button type="button" class="preview" aria-expanded="false" aria-label="iPhone widget preview"><img loading="lazy" src="img/widget.webp" alt="iPhone widget preview"></button><button type="button" class="preview" aria-expanded="false" aria-label="Mac widget preview"><img loading="lazy" src="img/mac-widget.webp" alt="Mac widget preview"></button></div>
     </div>
   </article>
 
@@ -81,6 +111,7 @@
       <h3>Coolwave</h3>
       <div class="meta">Expo, React Native · Laravel API · iOS</div>
       <p>A place finder that searches by purpose instead of by category: a toilet that stocks period products, or a cafe with air conditioning to work from.</p>
+      <div class="previews"><button type="button" class="preview" aria-expanded="false" aria-label="Coolwave place details"><img loading="lazy" src="img/place.webp" alt="Coolwave place details"></button></div>
       <!-- Web build and TestFlight link, off until Coolwave is ready to show (Dora, 21 Aug 2026).
       <div class="phone" data-src="/coolwave/">
         <button>Open Coolwave</button>
@@ -91,11 +122,51 @@
     </div>
   </article>
 
+  <h2 id="shortcuts">Shortcuts</h2>
+  <article class="project wide">
+    <div>
+      <h3>Save Link</h3>
+      <div class="meta">Apple Shortcuts · iPhone and Mac</div>
+      <p>I use Save Link from the share menu to save a page to Apple Notes. It keeps the link and a screenshot together with a short summary and tags, so I can find it later.</p>
+      <div class="previews">
+        <button type="button" class="preview" aria-expanded="false" aria-label="Save Link demo"><img loading="lazy" src="img/save-link.gif" alt="Saving a post about Obsidian to Apple Notes"></button>
+      </div>
+    </div>
+  </article>
+
+  <article class="project wide">
+    <div>
+      <h3>Pause before scrolling</h3>
+      <p>Sometimes I open an app and forget why I picked up my phone. This shortcut asks me first.</p>
+    </div>
+  </article>
+
+  <article class="project wide">
+    <div>
+      <h3>Screenshot to Mac &amp; Photo to Mac</h3>
+      <p>One captures my iPhone screen. The other takes a photo. Both drop the image into the same “From iPhone” folder on my Mac.</p>
+    </div>
+  </article>
+
+  <article class="project wide">
+    <div>
+      <h3>Send to Kindle</h3>
+      <p>I can send a book straight from Finder or run the shortcut on its own to pick from recent books.</p>
+    </div>
+  </article>
+
+  <article class="project wide">
+    <div>
+      <h3>Sync Notes to Obsidian</h3>
+      <p>I write in Apple Notes and keep a copy in Obsidian. The shortcut mirrors my notes as Markdown files, so I can search them alongside the rest of my writing.</p>
+    </div>
+  </article>
+
   <h2 id="work">Work</h2>
   <ol class="work">
-    <li><span class="when">2026 to now</span><div><a href="https://apps.apple.com/gb/app/ooba/id6753866877">ooba</a> · Founder in Residence<br><span class="what">Conducted research on connection science and social health, designed a mobile app around it and brought it to life as the sole technical person on the team. Used AI agents heavily for fast iteration: deep research, mentor personas for reviewing design and code, parallel sessions on several worktrees, and a tight CI.</span><span class="stack">PostgreSQL, Laravel, React Native, LLM pipelines</span></div></li>
-    <li><span class="when">2025 to 2026</span><div><a href="https://meti-bills.com/">meti-bills</a> · Software Engineer, freelance<br><span class="what">Sole developer on meti-bills: e-invoicing on the Peppol network for C&amp;D Compta, a Belgian accountancy practice, serving 133 Belgian businesses with 12,300 processed documents.</span><span class="stack">Go, PostgreSQL, React, React Native</span></div></li>
-    <li><span class="when">2023</span><div><a href="https://cdcompta.meti-box.com/">meti-box</a> · Software Engineer, freelance<br><span class="what">Built meti-box first: a document workspace for the same accountant and 173 clients. Delivered the first version into daily use in 7 weeks. The same client returned to commission meti-bills.</span><span class="stack">Laravel, Flutter</span></div></li>
+    <li><span class="when">2026 to now</span><div><a href="https://apps.apple.com/gb/app/ooba/id6753866877">ooba</a> · Founder in Residence<br><span class="what">Conducted research on connection science and social health, designed a mobile app around it and brought it to life as the sole technical person on the team. Used AI agents heavily for fast iteration: deep research, mentor personas for reviewing design and code, parallel sessions on several worktrees, and a tight CI.</span><span class="stack">PostgreSQL, Laravel, React Native, LLM pipelines</span><div class="previews"><button type="button" class="preview" aria-expanded="false" aria-label="Ooba daily connection"><img loading="lazy" src="img/ooba.webp" alt="Ooba daily connection"></button><button type="button" class="preview" aria-expanded="false" aria-label="Ooba plans"><img loading="lazy" src="img/plans.webp" alt="Ooba plans"></button></div></div></li>
+    <li><span class="when">2025 to 2026</span><div><a href="https://meti-bills.com/">meti-bills</a> · Software Engineer, freelance<br><span class="what">Sole developer on meti-bills: e-invoicing on the Peppol network for C&amp;D Compta, a Belgian accountancy practice, serving 133 Belgian businesses with 12,300 processed documents.</span><span class="stack">Go, PostgreSQL, React, React Native</span><div class="previews"><button type="button" class="preview" aria-expanded="false" aria-label="Meti-Bills sign in"><img loading="lazy" src="img/bills.webp" alt="Meti-Bills sign in"></button><button type="button" class="preview" aria-expanded="false" aria-label="Meti-Bills customers with sample data"><img loading="lazy" src="img/customers.webp" alt="Meti-Bills customers with sample data"></button></div></div></li>
+    <li><span class="when">2023</span><div><a href="https://cdcompta.meti-box.com/">meti-box</a> · Software Engineer, freelance<br><span class="what">Built meti-box first: a document workspace for the same accountant and 173 clients. Delivered the first version into daily use in 7 weeks. The same client returned to commission meti-bills.</span><span class="stack">Laravel, Flutter</span><div class="previews"><button type="button" class="preview" aria-expanded="false" aria-label="Meti-Box archive"><img loading="lazy" src="img/box.webp" alt="Meti-Box archive"></button><button type="button" class="preview" aria-expanded="false" aria-label="Meti-Box web sign in"><img loading="lazy" src="img/boxweb.webp" alt="Meti-Box web sign in"></button></div></div></li>
     <li><span class="when">2023 to 2025</span><div><a href="https://en.netkoruma.com/">Net Koruma</a> · Software Engineer<br><span class="what">Anti-phishing for Garanti, Ziraat, Denizbank, Yapı Kredi, QNB, Fibabanka, Kuveyt Türk, BKM, and Turkcell. Built monitors that detect phishing: an Android automation that scrolls Instagram and reads the advertisements with OCR, a detector for Facebook Marketplace, and a keyword monitor on X. Implemented websocket servers and automated takedown closure processes.</span><span class="stack">PHP, Laravel, MySQL</span></div></li>
     <li><span class="when">2022 to 2023</span><div><a href="https://web.archive.org/web/20250307071458/https://www.upcarta.com/">Upcarta</a> · Mobile Lead and Co-founder<br><span class="what">Built the Flutter app for an idealistic social network: recommendations of people you already follow and trust are the highest signal for the quality and relevance of content you are looking for. Trained 4 fellow students to build it in Flutter and they worked with me on 3 later projects.</span><span class="stack">Flutter, Dart</span></div></li>
     <li><span class="when">2022</span><div>University of Kent · Visiting Researcher<br><span class="what">Institute of Cyber Security for Society. Offered a fully funded PhD position there.</span></div></li>
@@ -223,5 +294,6 @@
   }
 })();
 </script>
+<script type="module" src="/gallery.js?v=7"></script>
 </body>
 </html>
