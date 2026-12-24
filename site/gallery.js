@@ -1,6 +1,10 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (x, max) => Math.max(0, Math.min(x, max));
+// Not innerWidth: phones widen that while the open strip overflows the page.
+const viewWidth = () => document.documentElement.clientWidth;
 for (const row of document.querySelectorAll('.previews')) {
+  // On a stage the pictures are already large: they open on click, centred, and step.
+  const stage = 'stage' in row.dataset;
   const buttons = [...row.querySelectorAll('button')];
   const images = buttons.map(b => b.querySelector('img'));
   const frame = document.createElement('div');
@@ -15,7 +19,7 @@ for (const row of document.querySelectorAll('.previews')) {
   hint.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-2 3v5l4 4v1H4v-1l4-4V6Z"/><path d="M12 16v6"/></svg>';
   row.append(hint);
   function showHint(e) {
-    hint.style.left = (e.clientX + (e.clientX + 145 > innerWidth ? -136 : 16)) + 'px';
+    hint.style.left = (e.clientX + (e.clientX + 145 > viewWidth() ? -136 : 16)) + 'px';
     hint.style.top = (e.clientY + (e.clientY + 51 > innerHeight ? -38 : 17)) + 'px';
     hint.classList.add('visible');
   }
@@ -41,7 +45,7 @@ for (const row of document.querySelectorAll('.previews')) {
   function layout(index, pointerX) {
     const r = row.getBoundingClientRect();
     const h = Math.min(innerHeight * .74, 640);
-    const limit = Math.min(innerWidth - 32, 850);
+    const limit = Math.min(viewWidth() - 32, 850);
     const gap = 12;
     let total = 0, tallest = 0;
     images.forEach((img,i) => {
@@ -58,13 +62,13 @@ for (const row of document.querySelectorAll('.previews')) {
     // Keep the gallery clear of browser sidebars. Give the strip room to
     // move in either direction even when all the screenshots fit.
     const mouse = pointerX != null && buttons.length > 1 && matchMedia('(hover: hover)').matches;
-    const inset = mouse ? Math.min(innerWidth * .09, 128, pointerX - 12, innerWidth - pointerX - 12) : 16;
+    const inset = mouse ? Math.min(viewWidth() * .09, 128, pointerX - 12, viewWidth() - pointerX - 12) : 16;
     // The clip boundary is the available viewport, not the moving strip.
-    const fits = !mobile && total <= innerWidth - 32;
-    const width = fits ? innerWidth - 32 : Math.min(total, innerWidth - 2 * inset);
+    const fits = !mobile && total <= viewWidth() - 32;
+    const width = fits ? viewWidth() - 32 : Math.min(total, viewWidth() - 2 * inset);
     const origin = pointerX ?? r.left + r.width / 2;
     const desired = origin - (mouse || pointerX == null ? width / 2 : center);
-    const left = fits ? 16 : inset + clamp(desired - inset, innerWidth - width - 2 * inset);
+    const left = fits ? 16 : inset + clamp(desired - inset, viewWidth() - width - 2 * inset);
     const top = 12 + clamp(r.top + r.height / 2 - tallest / 2 - 12, innerHeight - tallest - 24);
     Object.assign(frame.style,{width:width+'px',left:left-r.left+'px',top:top-r.top+'px'});
     counter.style.left = left - r.left + width/2 + 'px';
@@ -140,7 +144,7 @@ for (const row of document.querySelectorAll('.previews')) {
   }
   buttons.forEach((button,i) => {
     button.onpointerenter = e => {
-      if (!open && e.pointerType === 'mouse') {
+      if (!open && e.pointerType === 'mouse' && !stage) {
         expand(i,e.clientX);
         showHint(e);
       }
@@ -150,8 +154,8 @@ for (const row of document.querySelectorAll('.previews')) {
     };
     button.onclick = e => {
       if (performance.now() < ignoreClickUntil) return;
-      if (pinned) return close();
-      mobile = e.pointerType === 'touch' || matchMedia('(hover: none)').matches;
+      if (pinned) return stage && i !== current ? snap(i) : close();
+      mobile = stage || e.pointerType === 'touch' || matchMedia('(hover: none)').matches;
       expand(i,!mobile && e.detail ? e.clientX : undefined);
       pinned = true;
       row.classList.add('pinned');
@@ -159,7 +163,7 @@ for (const row of document.querySelectorAll('.previews')) {
     images[i].draggable = false;
   });
   frame.onpointermove = e => {
-    if (!open || e.pointerType !== 'mouse') return;
+    if (!open || stage || e.pointerType !== 'mouse') return;
     showHint(e);
     const r = frame.getBoundingClientRect();
     const x = clamp(e.clientX-r.left,r.width);
@@ -175,6 +179,8 @@ for (const row of document.querySelectorAll('.previews')) {
     hint.classList.remove('visible');
     if (e.pointerType === 'mouse' && !pinned) close();
   };
+  // Large pictures open over a full-window backdrop; a click on it closes.
+  row.addEventListener('click', e => { if (open && e.target === row) close(); });
   track.onclick = e => {
     if (open && e.target === track) buttons[current].click();
   };
@@ -210,5 +216,9 @@ for (const row of document.querySelectorAll('.previews')) {
   frame.addEventListener('touchend', finishSwipe);
   frame.addEventListener('touchcancel', finishSwipe);
   window.addEventListener('resize',()=>{if(open) layout(current);});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  document.addEventListener('keydown',e=>{
+    if (e.key === 'Escape') close();
+    const step = {ArrowLeft:-1, ArrowRight:1}[e.key];
+    if (open && stage && step) { e.preventDefault(); snap(clamp(current + step, buttons.length - 1)); }
+  });
 }
